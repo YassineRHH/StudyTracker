@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Study Tracker</string>
+
+    <!-- Accueil -->
+    <string name="bonjour">Bonjour !</string>
+    <string name="bonjour_prenom">Bonjour %1$s !</string>
+    <string name="btn_ajouter">Ajouter une matière</string>
+    <string name="btn_a_revoir">À réviser aujourd\'hui</string>
+    <string name="btn_stats">Statistiques</string>
+    <string name="aucune_matiere_liste">Aucune matière pour le moment. Appuyez sur « Ajouter une matière ».</string>
+    <string name="progression_fmt">%1$d %% terminé</string>
+    <string name="jours_restants_fmt">%1$d j restants</string>
+    <string name="examen_passe">Examen passé</string>
+
+    <!-- Réglages (SharedPreferences) -->
+    <string name="reglages">Réglages</string>
+    <string name="hint_prenom">Prénom</string>
+    <string name="hint_objectif">Objectif d\'heures par semaine</string>
+    <string name="theme_sombre">Thème sombre</string>
+
+    <!-- Ajout / modification -->
+    <string name="titre_ajouter">Nouvelle matière</string>
+    <string name="titre_modifier">Modifier la matière</string>
+    <string name="hint_nom">Nom de la matière</string>
+    <string name="hint_enseignant">Enseignant</string>
+    <string name="hint_email">E-mail de l\'enseignant</string>
+    <string name="hint_coefficient">Coefficient</string>
+    <string name="hint_date">Date d\'examen (yyyy-MM-dd)</string>
+    <string name="enregistrer">Enregistrer</string>
+    <string name="enregistre">Matière enregistrée</string>
+    <string name="erreur_nom">Le nom est obligatoire</string>
+    <string name="erreur_coefficient">Le coefficient doit être un nombre strictement positif</string>
+    <string name="erreur_date">Format attendu : yyyy-MM-dd</string>
+
+    <!-- Détail -->
+    <string name="infos_fmt">%1$s\nEnseignant : %2$s\nE-mail : %3$s\nCoefficient : %4$.1f\nExamen : %5$s (%7$s)\nProgression : %6$d %%</string>
+    <string name="hint_chapitre">Nouveau chapitre</string>
+    <string name="ajouter_chapitre">Ajouter</string>
+    <string name="aucun_chapitre">Aucun chapitre. Ajoutez-en un ci-dessous.</string>
+    <string name="modifier">Modifier</string>
+    <string name="supprimer">Supprimer</string>
+    <string name="partager">Partager</string>
+    <string name="mail_enseignant">Écrire à l\'enseignant</string>
+    <string name="confirm_suppr_matiere">Supprimer cette matière, ses chapitres et ses séances ?</string>
+    <string name="confirm_suppr_chapitre">Supprimer ce chapitre ?</string>
+    <string name="erreur_titre">Saisissez un titre</string>
+    <string name="aucune_app">Aucune application disponible pour cette action</string>
+    <string name="pas_email">Aucun e-mail renseigné pour cet enseignant</string>
+    <string name="sujet_mail">Question sur %1$s</string>
+
+    <!-- À réviser -->
+    <string name="a_revoir_titre">À réviser aujourd\'hui</string>
+    <string name="rien_a_reviser">Rien à réviser : aucune matière avec un examen à venir.</string>
+    <string name="priorite_fmt">%1$d. %2$s — %3$d %% terminé, examen dans %4$d j</string>
+    <string name="lancer_minuteur">Lancer le minuteur</string>
+
+    <!-- Minuteur -->
+    <string name="demarrer">Démarrer</string>
+    <string name="arreter">Arrêter</string>
+    <string name="aucune_matiere">Ajoutez d\'abord une matière</string>
+    <string name="seance_trop_courte">Séance trop courte (moins d\'une minute), non enregistrée</string>
+    <string name="seance_enregistree">Séance de %1$d min enregistrée</string>
+
+    <!-- Statistiques -->
+    <string name="total_fmt">Total étudié : %1$s</string>
+    <string name="semaine_fmt">7 derniers jours : %1$s (objectif : %2$d h)</string>
+    <string name="globale_fmt">Progression globale : %1$d %%</string>
+    <string name="serie_fmt">Série en cours : %1$d jour(s)</string>
+    <string name="heures_par_matiere">Heures par matière</string>
+</resources>
