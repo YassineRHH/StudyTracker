@@ -5,6 +5,7 @@ import android.os.CountDownTimer;
 import android.view.WindowManager;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.ProgressBar;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -28,6 +29,7 @@ public class Minuteur extends AppCompatActivity {
     private List<Matiere> matieres;
     private Spinner spMatiere;
     private TextView txtTemps;
+    private ProgressBar progressMinuteur;
     private CountDownTimer timer;
     private long restantMs = DUREE_MS;
     private boolean enCours = false;
@@ -36,11 +38,14 @@ public class Minuteur extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_minuteur);
+        Ui.insets(findViewById(R.id.root));
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         helper = new Helper(this);
         spMatiere = findViewById(R.id.spMatiere);
         txtTemps = findViewById(R.id.txtTemps);
+        progressMinuteur = findViewById(R.id.progressMinuteur);
+        progressMinuteur.setMax((int) (DUREE_MS / 1000));
         Button btnDemarrer = findViewById(R.id.btnDemarrer);
         Button btnArreter = findViewById(R.id.btnArreter);
 
@@ -112,6 +117,7 @@ public class Minuteur extends AppCompatActivity {
     private void afficher(long ms) {
         long s = ms / 1000;
         txtTemps.setText(String.format(java.util.Locale.getDefault(), "%02d:%02d", s / 60, s % 60));
+        progressMinuteur.setProgress((int) ((DUREE_MS - ms) / 1000));
     }
 
     @Override

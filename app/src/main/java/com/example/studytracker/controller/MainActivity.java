@@ -34,6 +34,7 @@ public class MainActivity extends AppCompatActivity {
         AppCompatDelegate.setDefaultNightMode(prefs.getBoolean("theme_sombre", false)
                 ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
         setContentView(R.layout.activity_main);
+        Ui.insets(findViewById(R.id.root));
 
         helper = new Helper(this);
         txtPrenom = findViewById(R.id.txtPrenom);

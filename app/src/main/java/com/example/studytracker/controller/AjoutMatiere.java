@@ -1,8 +1,10 @@
 package com.example.studytracker.controller;
 
+import android.app.DatePickerDialog;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -23,6 +25,7 @@ public class AjoutMatiere extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_ajout_matiere);
+        Ui.insets(findViewById(R.id.root));
         helper = new Helper(this);
 
         etNom = findViewById(R.id.etNom);
@@ -31,6 +34,7 @@ public class AjoutMatiere extends AppCompatActivity {
         etCoefficient = findViewById(R.id.etCoefficient);
         etDateExamen = findViewById(R.id.etDateExamen);
         Button btnEnregistrer = findViewById(R.id.btnEnregistrer);
+        etDateExamen.setOnClickListener(v -> choisirDate());
 
         matiereId = getIntent().getIntExtra("matiere_id", -1);
         if (matiereId != -1) {
@@ -40,6 +44,7 @@ public class AjoutMatiere extends AppCompatActivity {
                 return;
             }
             setTitle(R.string.titre_modifier);
+            ((TextView) findViewById(R.id.txtEntete)).setText(R.string.titre_modifier);
             etNom.setText(m.getNom());
             etEnseignant.setText(m.getEnseignant());
             etEmail.setText(m.getEmailEnseignant());
@@ -50,6 +55,20 @@ public class AjoutMatiere extends AppCompatActivity {
         }
 
         btnEnregistrer.setOnClickListener(v -> enregistrer());
+    }
+
+    /** Sélecteur de date : remplit le champ au format yyyy-MM-dd. */
+    private void choisirDate() {
+        LocalDate base;
+        try {
+            base = LocalDate.parse(etDateExamen.getText().toString().trim());
+        } catch (Exception e) {
+            base = LocalDate.now();
+        }
+        new DatePickerDialog(this, (view, y, m, d) -> {
+            etDateExamen.setText(LocalDate.of(y, m + 1, d).toString());
+            etDateExamen.setError(null);
+        }, base.getYear(), base.getMonthValue() - 1, base.getDayOfMonth()).show();
     }
 
     private void enregistrer() {

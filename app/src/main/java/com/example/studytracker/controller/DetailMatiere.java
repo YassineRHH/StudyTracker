@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.database.Cursor;
+import android.graphics.Paint;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -14,6 +15,7 @@ import android.widget.CheckBox;
 import android.widget.CursorAdapter;
 import android.widget.EditText;
 import android.widget.ListView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -43,6 +45,7 @@ public class DetailMatiere extends AppCompatActivity {
             return;
         }
         setContentView(R.layout.activity_detail_matiere);
+        Ui.insets(findViewById(R.id.root));
         helper = new Helper(this);
 
         txtInfos = findViewById(R.id.txtInfos);
@@ -124,7 +127,9 @@ public class DetailMatiere extends AppCompatActivity {
             return;
         }
         setTitle(m.getNom());
+        ((TextView) findViewById(R.id.txtEntete)).setText(m.getNom());
         double progression = helper.getProgression(matiereId);
+        ((ProgressBar) findViewById(R.id.progressDetail)).setProgress((int) Math.round(progression));
         int jours = Helper.joursEntre(m.getDateExamen());
         String joursTxt = jours < 0 ? getString(R.string.examen_passe)
                 : getString(R.string.jours_restants_fmt, jours);
@@ -189,8 +194,13 @@ public class DetailMatiere extends AppCompatActivity {
         public void bindView(View view, Context context, Cursor cursor) {
             CheckBox cb = view.findViewById(R.id.cbTermine);
             TextView txt = view.findViewById(R.id.txtTitreChapitre);
-            cb.setChecked(cursor.getInt(cursor.getColumnIndexOrThrow("termine")) == 1);
+            boolean fait = cursor.getInt(cursor.getColumnIndexOrThrow("termine")) == 1;
+            cb.setChecked(fait);
             txt.setText(cursor.getString(cursor.getColumnIndexOrThrow("titre")));
+            txt.setAlpha(fait ? 0.5f : 1f);
+            txt.setPaintFlags(fait
+                    ? txt.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG
+                    : txt.getPaintFlags() & ~Paint.STRIKE_THRU_TEXT_FLAG);
         }
     }
 }

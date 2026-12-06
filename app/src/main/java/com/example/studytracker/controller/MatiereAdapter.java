@@ -1,11 +1,13 @@
 package com.example.studytracker.controller;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.database.Cursor;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CursorAdapter;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.core.content.ContextCompat;
@@ -35,6 +37,7 @@ public class MatiereAdapter extends CursorAdapter {
         TextView txtNom = view.findViewById(R.id.txtNomMatiere);
         TextView txtProgression = view.findViewById(R.id.txtProgression);
         TextView txtJours = view.findViewById(R.id.txtJours);
+        ProgressBar progressMatiere = view.findViewById(R.id.progressMatiere);
 
         int id = cursor.getInt(cursor.getColumnIndexOrThrow("_id"));
         String nom = cursor.getString(cursor.getColumnIndexOrThrow("nom"));
@@ -56,6 +59,9 @@ public class MatiereAdapter extends CursorAdapter {
             else if (jours >= 7) couleur = R.color.colorOrange;
             else couleur = R.color.colorRed;
         }
-        txtJours.setTextColor(ContextCompat.getColor(context, couleur));
+        int c = ContextCompat.getColor(context, couleur);
+        txtJours.setTextColor(c);
+        progressMatiere.setProgress((int) Math.round(progression));
+        progressMatiere.setProgressTintList(ColorStateList.valueOf(c));
     }
 }

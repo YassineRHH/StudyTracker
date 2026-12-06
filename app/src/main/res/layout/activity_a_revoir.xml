@@ -1,28 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:orientation="vertical">
 
     <TextView
         android:id="@+id/txtTitre"
+        style="@style/Header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingBottom="8dp"
-        android:text="@string/a_revoir_titre"
-        android:textSize="22sp"
-        android:textStyle="bold" />
+        android:layout_margin="16dp"
+        android:text="@string/a_revoir_titre" />
 
     <ListView
         android:id="@+id/lvPriorites"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="12dp"
+        android:listSelector="@android:color/transparent"
+        android:paddingStart="16dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="16dp" />
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnLancerMinuteur"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/lancer_minuteur" />
+        android:layout_height="60dp"
+        android:layout_margin="16dp"
+        android:text="@string/lancer_minuteur"
+        android:textSize="16sp"
+        app:cornerRadius="16dp" />
 </LinearLayout>

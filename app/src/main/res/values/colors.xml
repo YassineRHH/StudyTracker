@@ -2,8 +2,24 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="colorGreen">#2E7D32</color>
-    <color name="colorOrange">#EF6C00</color>
-    <color name="colorRed">#C62828</color>
-    <color name="colorGray">#9E9E9E</color>
+
+    <!-- Alertes (RG3) -->
+    <color name="colorGreen">#16A34A</color>
+    <color name="colorOrange">#F59E0B</color>
+    <color name="colorRed">#DC2626</color>
+    <color name="colorGray">#9CA3AF</color>
+
+    <!-- Palette -->
+    <color name="primary">#4F46E5</color>
+    <color name="primary_dark">#3730A3</color>
+    <color name="accent">#8B5CF6</color>
+
+    <!-- Mode clair -->
+    <color name="bg_start">#EEF0FF</color>
+    <color name="bg_end">#FAFAFF</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#1F2937</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="track">#E5E7EB</color>
+    <color name="card_stroke">#E0E3F5</color>
 </resources>

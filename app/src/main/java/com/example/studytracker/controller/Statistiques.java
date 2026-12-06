@@ -22,6 +22,7 @@ public class Statistiques extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_statistiques);
+        Ui.insets(findViewById(R.id.root));
 
         Helper helper = new Helper(this);
         SharedPreferences prefs = getSharedPreferences(MainActivity.PREFS, MODE_PRIVATE);

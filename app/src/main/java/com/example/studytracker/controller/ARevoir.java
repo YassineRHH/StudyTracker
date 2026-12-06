@@ -22,6 +22,7 @@ public class ARevoir extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_a_revoir);
+        Ui.insets(findViewById(R.id.root));
 
         Helper helper = new Helper(this);
         TextView txtTitre = findViewById(R.id.txtTitre);
@@ -45,7 +46,7 @@ public class ARevoir extends AppCompatActivity {
 
         lvPriorites.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
         lvPriorites.setAdapter(new ArrayAdapter<>(this,
-                android.R.layout.simple_list_item_single_choice, lignes));
+                R.layout.item_priorite, lignes));
         lvPriorites.setItemChecked(0, true);
 
         btnLancer.setOnClickListener(v -> {

@@ -26,7 +26,7 @@
     <string name="hint_enseignant">Enseignant</string>
     <string name="hint_email">E-mail de l\'enseignant</string>
     <string name="hint_coefficient">Coefficient</string>
-    <string name="hint_date">Date d\'examen (yyyy-MM-dd)</string>
+    <string name="hint_date">Date d\'examen</string>
     <string name="enregistrer">Enregistrer</string>
     <string name="enregistre">Matière enregistrée</string>
     <string name="erreur_nom">Le nom est obligatoire</string>
@@ -68,4 +68,7 @@
     <string name="globale_fmt">Progression globale : %1$d %%</string>
     <string name="serie_fmt">Série en cours : %1$d jour(s)</string>
     <string name="heures_par_matiere">Heures par matière</string>
+    <string name="sous_titre">Prêt à réviser ?</string>
+    <string name="minuteur_titre">Minuteur de révision</string>
+    <string name="chapitres">Chapitres</string>
 </resources>
