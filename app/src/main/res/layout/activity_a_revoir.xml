@@ -1,18 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#F8FAFC"
     android:orientation="vertical">
 
+    <!-- En-tête -->
     <TextView
         android:id="@+id/txtTitre"
         style="@style/Header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="16dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="10dp"
         android:text="@string/a_revoir_titre" />
 
+    <!-- Petit sous-titre de section -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="6dp"
+        android:letterSpacing="0.06"
+        android:text="ORDRE DE PRIORITÉ CONSEILLÉ"
+        android:textColor="@color/text_secondary"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+
+    <!-- Liste des priorités -->
     <ListView
         android:id="@+id/lvPriorites"
         android:layout_width="match_parent"
@@ -20,18 +39,31 @@
         android:layout_weight="1"
         android:clipToPadding="false"
         android:divider="@android:color/transparent"
-        android:dividerHeight="12dp"
+        android:dividerHeight="10dp"
         android:listSelector="@android:color/transparent"
-        android:paddingStart="16dp"
+        android:paddingHorizontal="14dp"
         android:paddingTop="4dp"
-        android:paddingEnd="16dp" />
+        android:paddingBottom="12dp"
+        android:scrollbarStyle="outsideOverlay" />
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnLancerMinuteur"
+    <!-- Barre d'action fixe en bas -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:layout_margin="16dp"
-        android:text="@string/lancer_minuteur"
-        android:textSize="16sp"
-        app:cornerRadius="16dp" />
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        android:elevation="6dp"
+        android:padding="16dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLancerMinuteur"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:text="@string/lancer_minuteur"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:cornerRadius="16dp"
+            app:icon="@android:drawable/ic_lock_idle_alarm"
+            app:iconGravity="textStart" />
+    </LinearLayout>
+
 </LinearLayout>

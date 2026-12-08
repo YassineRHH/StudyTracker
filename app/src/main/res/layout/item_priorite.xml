@@ -1,12 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<CheckedTextView xmlns:android="http://schemas.android.com/apk/res/android"
+<CheckedTextView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@android:id/text1"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/bg_card_selector"
     android:checkMark="?android:attr/listChoiceIndicatorSingle"
+    android:checkMarkTint="@color/primary"
+    android:drawablePadding="14dp"
+    android:elevation="2dp"
+    android:fontFamily="sans-serif-medium"
     android:gravity="center_vertical"
-    android:minHeight="72dp"
-    android:padding="16dp"
+    android:lineSpacingExtra="4dp"
+    android:minHeight="76dp"
+    android:paddingStart="18dp"
+    android:paddingTop="16dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="16dp"
     android:textColor="@color/text_primary"
-    android:textSize="16sp" />
+    android:textSize="15sp"
+    app:drawableStartCompat="@android:drawable/ic_popup_reminder"
+    app:drawableTint="@color/primary" />
