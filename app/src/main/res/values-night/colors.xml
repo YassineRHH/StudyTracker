@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_start">#0B0E1A</color>
+    <color name="bg_end">#161B33</color>
+    <color name="surface">#1C2140</color>
+    <color name="text_primary">#F3F4F6</color>
+    <color name="text_secondary">#9CA3AF</color>
+    <color name="track">#2C3358</color>
+    <color name="card_stroke">#2A3052</color>
+    <color name="colorGreen">#4ADE80</color>
+    <color name="colorOrange">#FBBF24</color>
+    <color name="colorRed">#F87171</color>
+</resources>
